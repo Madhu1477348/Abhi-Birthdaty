@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>పుట్టినరోజు శుభాకాంక్షలు అభినయ్ నరసింహ!</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #6a11cb;
+        --secondary: #2575fc;
+        --accent: #ffd700;
+        --text: #ffffff;
+        --glass: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Animated Background Stars */
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: twinkle var(--duration) infinite ease-in-out;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      /* Content Container */
+      .container {
+        position: relative;
+        z-index: 1;
+        width: 90%;
+        max-width: 1000px;
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(to right, #fff, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-fill-color: transparent;
+        animation: slideDown 1s ease-out;
+      }
+
+      .subtitle {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 3rem;
+        animation: fadeIn 2s ease-out;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Slideshow Showcase */
+      .slideshow-container {
+        position: relative;
+        max-width: 900px;
+        height: 600px;
+        margin: 3rem auto;
+        border-radius: 30px;
+        overflow: hidden;
+        border: 2px solid var(--glass-border);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        background: #000; /* Black background for letterboxing */
+      }
+
+      .slideshow-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transform: skewX(-25deg);
+        z-index: 6;
+        animation: shimmer 5s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 200%;
+        }
+      }
+
+      .slide {
+        display: none;
+        height: 100%;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Blurred background effect for portrait images */
+      .slide::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: var(--bg-img);
+        background-size: cover;
+        background-position: center;
+        filter: blur(30px) brightness(0.5);
+        transform: scale(1.2);
+        z-index: 1;
+      }
+
+      .slide img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* Shows full image without cropping */
+        z-index: 2;
+        filter: brightness(1) contrast(1.05);
+        transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .slide.active {
+        display: block;
+        animation: slideEntrance 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .slide.active img {
+        transform: scale(1.2) rotate(1deg);
+      }
+
+      @keyframes slideEntrance {
+        from {
+          opacity: 0;
+          transform: scale(1.1) translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateX(0);
+        }
+      }
+
+      .slide-caption {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: linear-gradient(
+          135deg,
+          rgba(106, 17, 203, 0.8),
+          rgba(37, 117, 252, 0.8)
+        );
+        backdrop-filter: blur(15px);
+        padding: 12px 35px;
+        border-radius: 50px;
+        color: #fff;
+        font-size: 1.8rem;
+        font-family: "Dancing Script", cursive;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        z-index: 10;
+        white-space: nowrap;
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),
+          inset 0 0 10px rgba(255, 255, 255, 0.2);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .slide.active .slide-caption {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        transition-delay: 0.3s;
+      }
+
+      /* Dots indicator */
+      .dots-container {
+        text-align: center;
+        margin-top: -20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .dot {
+        height: 10px;
+        width: 10px;
+        margin: 0 5px;
+        background-color: var(--glass-border);
+        border-radius: 50%;
+        display: inline-block;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .dot.active {
+        background-color: var(--accent);
+        width: 30px;
+        border-radius: 10px;
+      }
+
+      /* Special Wish Card */
+      .wish-section {
+        margin-top: 5rem;
+        padding: 3rem;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        border: 1px solid var(--glass-border);
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .wish-text {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        font-style: italic;
+        margin-bottom: 2rem;
+      }
+
+      .celebrate-btn {
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        padding: 1.2rem 3rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(37, 117, 252, 0.4);
+      }
+
+      .celebrate-btn:hover {
+        transform: scale(1.1);
+        filter: brightness(1.2);
+        box-shadow: 0 15px 35px rgba(37, 117, 252, 0.6);
+      }
+
+      /* Celebration State for Images */
+      body.celebrating .slide img {
+        animation: partyMode 0.5s infinite alternate ease-in-out !important;
+        filter: brightness(1.2) contrast(1.2) saturate(1.5) !important;
+      }
+
+      @keyframes partyMode {
+        0% {
+          transform: scale(1.1) rotate(0deg);
+          filter: hue-rotate(0deg);
+        }
+        25% {
+          transform: scale(1.2) rotate(2deg);
+        }
+        75% {
+          transform: scale(1.2) rotate(-2deg);
+        }
+        100% {
+          transform: scale(1.1) rotate(0deg);
+          filter: hue-rotate(90deg);
+        }
+      }
+
+      body.celebrating .slideshow-container {
+        border-color: var(--accent);
+        box-shadow: 0 0 50px var(--accent);
+        animation: pulse 1s infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.02);
+        }
+      }
+
+      body.celebrating .slide-caption {
+        animation: bounceText 0.5s infinite alternate;
+        background: rgba(255, 215, 0, 0.3);
+        color: white;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+
+      @keyframes bounceText {
+        from {
+          transform: translateX(-50%) translateY(0);
+        }
+        to {
+          transform: translateX(-50%) translateY(-10px);
+        }
+      }
+
+      /* Confetti Canvas */
+      #confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      footer {
+        margin: 4rem 0 2rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 3rem;
+        }
+        .subtitle {
+          font-size: 1.8rem;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="starContainer"></div>
+    <canvas id="confetti"></canvas>
+
+    <div class="container">
+      <header>
+        <h1>అభినయ్ నరసింహ</h1>
+        <p class="subtitle">పుట్టినరోజు శుభాకాంక్షలు!</p>
+      </header>
+
+      <section class="slideshow-container" id="slideshow">
+        <div
+          class="slide active"
+          style="--bg-img: url('images/IMG_20251020_081232.jpg')"
+        >
+          <img src="images/IMG_20251020_081232.jpg" alt="Abhi Moment 1" />
+          <div class="slide-caption">Sweet Memories</div>
+        </div>
+        <div class="slide" style="--bg-img: url('images/1000071248.jpg')">
+          <img src="images/1000071248.jpg" alt="Abhi Moment 2" />
+          <div class="slide-caption">Endless Joy</div>
+        </div>
+        <div class="slide" style="--bg-img: url('images/1000078486.jpg')">
+          <img src="images/1000078486.jpg" alt="Abhi Moment 3" />
+          <div class="slide-caption">Golden Moments</div>
+        </div>
+        <div class="slide" style="--bg-img: url('images/1000083630.jpg')">
+          <img src="images/1000083630.jpg" alt="Abhi Moment 4" />
+          <div class="slide-caption">Blessed Life</div>
+        </div>
+        <div class="slide" style="--bg-img: url('images/1000083632.jpg')">
+          <img src="images/1000083632.jpg" alt="Abhi Moment 5" />
+          <div class="slide-caption">Bright Future</div>
+        </div>
+        <div class="slide" style="--bg-img: url('images/1000083642.jpg')">
+          <img src="images/1000083642.jpg" alt="Abhi Moment 6" />
+          <div class="slide-caption">Forever Young</div>
+        </div>
+      </section>
+
+      <div class="dots-container" id="dotsContainer">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <section class="wish-section">
+        <p class="wish-text">
+          "నా ప్రియమైన మేనల్లుడికి, నీ పుట్టినరోజు నీవు మా కుటుంబానికి ఇచ్చే
+          సంతోషం అంతా నీకు కలగాలని కోరుకుంటున్నాను! నీ ఎదుగుదలను చూడటం మాకు ఒక
+          అద్భుతమైన ప్రయాణం. పుట్టినరోజు శుభాకాంక్షలు అభి!!. ఈ ఏడూ నీకు వినోదం,
+          నవ్వులు మరియు నీకు ఇష్టమైనవన్నీ కలగాలని ఆశిస్తున్నాను."
+        </p>
+        <button class="celebrate-btn" onclick="celebrate()">
+          Launch Celebration ✨
+        </button>
+      </section>
+
+      <footer>నా ప్రియమైన మేనల్లుడు అభీ కోసం ఈ మామ మధు శేఖర్... ❤️</footer>
+    </div>
+
+    <script>
+      // Create Stars
+      const starContainer = document.getElementById("starContainer");
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        const size = Math.random() * 3 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.setProperty("--duration", `${Math.random() * 3 + 2}s`);
+        starContainer.appendChild(star);
+      }
+
+      // Confetti Logic
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.onresize = resize;
+      resize();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height - canvas.height;
+          this.size = Math.random() * 8 + 4;
+          this.color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+          this.speedY = Math.random() * 3 + 2;
+          this.speedX = Math.random() * 2 - 1;
+          this.rotation = Math.random() * 360;
+          this.rotationSpeed = Math.random() * 10 - 5;
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX;
+          this.rotation += this.rotationSpeed;
+          if (this.y > canvas.height) {
+            this.y = -20;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate((this.rotation * Math.PI) / 180);
+          ctx.fillStyle = this.color;
+          ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+          ctx.restore();
+        }
+      }
+
+      function celebrate() {
+        document.body.classList.add("celebrating");
+
+        particles = [];
+        for (let i = 0; i < 300; i++) {
+          particles.push(new Particle());
+        }
+        animate();
+
+        // Speed up the slideshow during celebration
+        clearInterval(slideshowInterval);
+        startSlideshow(1500); // Super fast changes!
+
+        // Reset after 10 seconds of craziness
+        setTimeout(() => {
+          document.body.classList.remove("celebrating");
+          clearInterval(slideshowInterval);
+          startSlideshow(4000);
+        }, 10000);
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      // Initial burst on load
+      window.onload = () => {
+        setTimeout(celebrate, 1000);
+        startSlideshow();
+      };
+
+      // Slideshow Logic
+      let currentSlide = 0;
+      let slideshowInterval;
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function startSlideshow(duration) {
+        slideshowInterval = setInterval(() => {
+          nextSlide();
+        }, duration);
+      }
+
+      function nextSlide() {
+        slides[currentSlide].classList.remove("active");
+        dots[currentSlide].classList.remove("active");
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+      }
+    </script>
+  </body>
+</html>
